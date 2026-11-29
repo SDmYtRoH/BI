@@ -51,6 +51,16 @@ class GroupAnalysisTests(unittest.TestCase):
         self.assertEqual(norms["q50"].nunique(), 1)
         self.assertAlmostEqual(norms["q50"].iloc[0], healthy["noise"].median())
 
+    def test_decade_norms_use_only_people_of_that_decade(self):
+        healthy = pd.DataFrame({"age": [25.0, 27.0, 29.0, 85.0], "noise": [1.0, 2.0, 3.0, 9.0]})
+        norms = ga.decade_norms(ga.add_decade(healthy), ["noise"]).set_index("decade")
+        self.assertAlmostEqual(norms.loc["20–29", "median"], 2.0)
+        # one healthy person: the range is that person's value
+        self.assertEqual((norms.loc["80–89", "p2_5"], norms.loc["80–89", "p97_5"]), (9.0, 9.0))
+        patients = ga.add_decade(pd.DataFrame({"age": [26.0, 84.0], "noise": [5.0, 9.0]}))
+        outside = ga.outside_norms(patients, norms.reset_index(), ["noise"]).iloc[0]
+        self.assertEqual((outside["below"], outside["above"]), (0, 1))
+
     def test_classifier_separates_only_with_the_informative_feature(self):
         table = people()
         good = ga.cross_validate(table, ["signal"], n_repeats=2)
