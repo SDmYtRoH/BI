@@ -1,28 +1,31 @@
 # Dáta (nie sú súčasťou repozitára)
 
-Surové merania a metadáta obsahujú údaje pacientov a majú ~6,6 GB, preto sú vylúčené cez `.gitignore`.
-Na spustenie pipeline ich ulož takto:
+Surové merania a metadáta obsahujú údaje pacientov a majú ~26 GB, preto sú vylúčené cez `.gitignore`.
+Na spustenie pipeline ich ulož takto (celý priečinok `RehaPiano` zo Synology rozbalený do `data/`):
 
 ```
 data/
-├── raw/RehaPiano/          priečinky so súbormi results_<uuid>_<YYYYMMDD-HHMMSS>
-│   ├── 13_02_2025/ ...
-│   ├── 22_08_2025/ ...
-│   └── 25_03_2025_calibration/   (kalibrácia; potvrdzuje opačné znamienko kanála 9)
-└── metadata/
-    ├── dataset_full.csv              (povinný)
-    ├── dataset_patients.csv          (povinný)
-    ├── dataset_09_09_2026_en.csv     (povinný; opravuje dataset_full.csv pre meranie 9. 9. 2026)
-    ├── dataset_13_11_2026_en.csv     (povinný; zdraví z meracieho centra 9.–13. 11. 2026)
-    └── dotazni1311.csv               (dotazník k meraniu 13. 11. 2026, len na kontrolu)
+├── RehaPiano/                         priečinok zo Synology
+│   ├── final_pre_studentov_nemocnica/      (povinný) 74 pacientov: merania.csv, pacienti.csv, steps/
+│   ├── final_pre_studentov_zdravi/         (povinný) 89 zdravých z meracieho centra (9. 9. a 9.–13. 11. 2026)
+│   ├── final_pre_studentov_laboratorium/   (povinný) 78 zdravých z laboratória TUKE (február 2025)
+│   ├── 24_4_2025_pacienti/, 23_10_2026_nemocnica_pacienti/, 06_11_2026_nemocnica/, ...
+│   │                                       priečinky so súbormi results_<uuid>_<YYYYMMDD-HHMMSS>
+│   ├── 25_03_2025_calibration/             (kalibrácia; potvrdzuje opačné znamienko kanála 9)
+│   └── datasets/                           staršie exporty metadát (dataset_full.csv, dataset_patients.csv)
+├── raw/RehaPiano -> ../RehaPiano      odkaz, ktorý používa kód
+└── metadata -> RehaPiano/datasets     odkaz na staršie exporty metadát
 ```
 
-Riadky súborov `dataset_*_en.csv` nahrádzajú riadky `dataset_full.csv` s rovnakým kľúčom (`measurement_id`, `step_id`).
-V `dataset_full.csv` sú osoby z 9. 9. 2026 od štvrtej posunuté o jednu (iné ID a vek), preto je oprava povinná.
-Surové súbory z 13. 11. 2026 sú v `raw/RehaPiano/13_11_2026_meranie_centrum/meracka/` (len 308 súborov, ku ktorým
-existujú metadáta; 3 merania bez metadát a merania `06_11_2026_nemocnica`, `23_10_2026_nemocnica_pacienti` zatiaľ
-nie sú pridané).
+**Metadáta.** Ak existujú priečinky `final_pre_studentov_*`, kód berie metadáta (osoby, merania, kroky hry) iba
+z nich: `merania.csv` + `pacienti.csv` / `ucastnici.csv`. Kľúčom je `(measurement_id, step_id)`, `step_id` je
+v názve súboru `steps/<measurement_id>_<step_id>.pkl`. Signály sa naďalej čítajú zo súborov `results_*`
+(rovnaké predspracovanie a kontroly kvality), súbory `.pkl` sa nepoužívajú. Staršie exporty
+(`dataset_full.csv`, `dataset_patients.csv`, `dataset_*_en.csv`) sa použijú len s prepínačom
+`--legacy-metadata` skriptov `build_exact_force.py` a `build_rhythm.py`.
 
-Súbory sa hľadajú rekurzívne, takže štruktúra podpriečinkov v `RehaPiano/` môže byť ľubovoľná.
-Cesty sú nastavené v `src/rehapiano/common/config.py`. Súbor `data/participant_labels.csv` (zdraví bez ťažkostí podľa
-dotazníka) je v gite; pri nových zdravých osobách ho treba doplniť.
+Súbory `results_*` sa hľadajú rekurzívne, takže štruktúra podpriečinkov v `RehaPiano/` môže byť ľubovoľná.
+Cesty sú nastavené v `src/rehapiano/common/config.py` (`FINAL_EXPORT_DIRS`).
+
+**Výber zdravých.** Súbor `data/participant_labels.csv` (zdraví bez ťažkostí podľa dotazníka) je v gite.
+Zhoduje sa s otázkou `dotaznik_ochorenie` v `ucastnici.csv`; pri nových zdravých osobách ho treba doplniť.
