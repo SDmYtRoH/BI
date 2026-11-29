@@ -20,8 +20,8 @@ data/
 **Metadáta.** Ak existujú priečinky `final_pre_studentov_*`, kód berie metadáta (osoby, merania, kroky hry) iba
 z nich: `merania.csv` + `pacienti.csv` / `ucastnici.csv`. Kľúčom je `(measurement_id, step_id)`, `step_id` je
 v názve súboru `steps/<measurement_id>_<step_id>.pkl`. Signály sa čítajú zo súborov `steps/*.pkl`: obsahujú
-tie isté vzorky ako pôvodné súbory `results_*` (overené na dátach), ale existujú pre každý krok, aj pre pacientov
-z roku 2026, ktorých súbory `results_*` chýbajú. Predspracovanie a kontroly kvality sa nemenia. Staršie exporty
+tie isté vzorky ako pôvodné súbory `results_*` (overené na dátach), ale existujú pre každý krok, aj tam, kde súbor
+`results_*` chýba. Predspracovanie a kontroly kvality sa nemenia. Staršie exporty
 (`dataset_full.csv`, `dataset_patients.csv`, `dataset_*_en.csv`) sa použijú len s prepínačom
 `--legacy-metadata` skriptov `build_exact_force.py` a `build_rhythm.py`.
 

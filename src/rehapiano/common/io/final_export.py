@@ -1,4 +1,4 @@
-"""Metadata from the curated export ``final_pre_studentov_*`` (November 2026).
+"""Metadata from the curated export ``final_pre_studentov_*``.
 
 The export has one folder per cohort (patients from the hospital, healthy people of the community
 measurements, healthy laboratory volunteers). Every folder holds ``merania.csv`` (one row per measured
@@ -8,8 +8,8 @@ step) and a table of people (``pacienti.csv`` or ``ucastnici.csv``); the signals
 The export replaces ``dataset_full.csv``, ``dataset_patients.csv`` and the later ``dataset_*_en.csv``
 corrections: it lists exactly the people and measurements that belong to the study. The signals are read
 from its ``steps/*.pkl`` files. They hold the same samples as the original ``results_*`` files (checked on
-the data: identical timestamps and values), but the export has a file for every step, also for the 2026
-patients whose ``results_*`` files are missing. Preprocessing and quality checks do not change.
+the data: identical timestamps and values), but the export has a file for every step, while some
+steps have no ``results_*`` file. Preprocessing and quality checks do not change.
 """
 
 from __future__ import annotations

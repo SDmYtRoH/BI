@@ -24,7 +24,7 @@ METADATA_UPDATE_CSVS = (
     METADATA_DIR / "dataset_09_09_2026_en.csv",  # healthy, measuring centre 9.9.2026 (correction)
     METADATA_DIR / "dataset_13_11_2026_en.csv",  # healthy, measuring centre 9.-13.11.2026
 )
-# Curated export of November 2026 (one folder per cohort). When it is present it is the only metadata source:
+# Curated export final_pre_studentov_* (one folder per cohort). When it is present it is the only metadata source:
 # it replaces dataset_full.csv, dataset_patients.csv and METADATA_UPDATE_CSVS (see common/io/final_export.py).
 FINAL_EXPORT_DIRS = {
     "patients": MEASUREMENTS_DIR / "final_pre_studentov_nemocnica",  # 74 patients, 111 measurements
