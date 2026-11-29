@@ -24,10 +24,10 @@ from rehapiano.rhythm.presses import (  # noqa: E402
     extract_measurement_rhythm_features,
     extract_measurement_rhythm_parameters,
 )
+from rehapiano.common.io.final_export import build_study_manifest, load_study_metadata  # noqa: E402
 from rehapiano.common.io.metadata import (  # noqa: E402
     add_demographics,
     build_inventory,
-    build_manifest,
     label_patients,
     read_all_metadata,
     read_metadata,
@@ -47,6 +47,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--patients-csv", type=Path, default=config.PATIENTS_METADATA_CSV)
     parser.add_argument("--update-csvs", type=Path, nargs="*", default=list(config.METADATA_UPDATE_CSVS),
                         help="later metadata exports; their rows replace rows of --full-csv")
+    parser.add_argument("--legacy-metadata", action="store_true",
+                        help="ignore the curated export final_pre_studentov_* and use dataset_full.csv + updates")
     parser.add_argument("--measurements-dir", type=Path, default=config.MEASUREMENTS_DIR)
     parser.add_argument("--output-dir", type=Path, default=rhythm_config.RHYTHM_OUTPUT_DIR)
     parser.add_argument("--limit", type=int, default=None, help="Process only the first N matched files")
@@ -60,10 +62,11 @@ def main() -> None:
     output_dir: Path = arguments.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    metadata = label_patients(read_all_metadata(arguments.full_csv, arguments.update_csvs),
-                              read_metadata(arguments.patients_csv))
-    manifest, unmatched = build_manifest(metadata, arguments.measurements_dir, rhythm_config.RHYTHM_STEP_IDS,
-                                         step_type=rhythm_config.RHYTHM_STEP_TYPE)
+    metadata, source = load_study_metadata(config.FINAL_EXPORT_DIRS, arguments.full_csv, arguments.update_csvs,
+                                           arguments.patients_csv, legacy=arguments.legacy_metadata)
+    logger.info("Metadata source: %s (%d rows)", source, len(metadata))
+    manifest, unmatched = build_study_manifest(metadata, source, config.FINAL_EXPORT_DIRS, arguments.measurements_dir,
+                                               rhythm_config.RHYTHM_STEP_IDS, rhythm_config.RHYTHM_STEP_TYPE)
     manifest = add_demographics(manifest)
     to_process = manifest.head(arguments.limit) if arguments.limit else manifest
 

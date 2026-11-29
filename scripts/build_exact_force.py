@@ -28,10 +28,10 @@ from rehapiano.exact_force.aggregation import (  # noqa: E402
 )
 from rehapiano.exact_force.features.finger import extract_measurement_finger_features  # noqa: E402
 from rehapiano.exact_force.features.noise import estimate_sensor_noise  # noqa: E402
+from rehapiano.common.io.final_export import build_study_manifest, load_study_metadata  # noqa: E402
 from rehapiano.common.io.metadata import (  # noqa: E402
     add_demographics,
     build_inventory,
-    build_manifest,
     filter_target_steps,
     label_patients,
     read_all_metadata,
@@ -55,6 +55,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--patients-csv", type=Path, default=config.PATIENTS_METADATA_CSV)
     parser.add_argument("--update-csvs", type=Path, nargs="*", default=list(config.METADATA_UPDATE_CSVS),
                         help="later metadata exports; their rows replace rows of --full-csv")
+    parser.add_argument("--legacy-metadata", action="store_true",
+                        help="ignore the curated export final_pre_studentov_* and use dataset_full.csv + updates")
     parser.add_argument("--measurements-dir", type=Path, default=config.MEASUREMENTS_DIR)
     parser.add_argument("--output-dir", type=Path, default=ef_config.EF_OUTPUT_DIR)
     parser.add_argument("--step-ids", nargs="+", default=list(ef_config.ANALYSED_STEP_IDS))
@@ -139,10 +141,11 @@ def main() -> None:
     output_dir: Path = arguments.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    metadata = label_patients(read_all_metadata(arguments.full_csv, arguments.update_csvs),
-                              read_metadata(arguments.patients_csv))
-    manifest, unmatched = build_manifest(metadata, arguments.measurements_dir, arguments.step_ids,
-                                         ef_config.STEP_TYPE)
+    metadata, source = load_study_metadata(config.FINAL_EXPORT_DIRS, arguments.full_csv, arguments.update_csvs,
+                                           arguments.patients_csv, legacy=arguments.legacy_metadata)
+    logger.info("Metadata source: %s (%d rows)", source, len(metadata))
+    manifest, unmatched = build_study_manifest(metadata, source, config.FINAL_EXPORT_DIRS, arguments.measurements_dir,
+                                               arguments.step_ids, ef_config.STEP_TYPE)
     manifest = add_demographics(manifest)
     target = filter_target_steps(metadata, arguments.step_ids, ef_config.STEP_TYPE)
     target_keys = target[config.MATCH_KEY].drop_duplicates()

@@ -75,7 +75,7 @@ def main() -> None:
             for notebook in NOTEBOOKS[part]:
                 path = ROOT / notebook
                 # nbconvert runs every notebook in its own folder (figures/ are saved next to it)
-                run([sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace",
+                run([sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", "--inplace",
                      "--ExecutePreprocessor.timeout=1800", str(path)])
     print("\nDone.")
 
