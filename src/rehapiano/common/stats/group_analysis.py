@@ -142,8 +142,9 @@ def age_trends(healthy: pd.DataFrame, parameters: Sequence[str]) -> pd.DataFrame
 
 
 def decade_norms(healthy: pd.DataFrame, parameters: Sequence[str], min_size: int = MIN_NORM_SIZE) -> pd.DataFrame:
-    """Healthy people by decade: n, median, 2.5 and 97.5 % quantiles (only for n >= ``min_size``)
-    and min - max. ``reliable`` marks decades with enough people for an empirical range."""
+    """Normal range of every decade from the healthy people of that decade only: n, median, 2.5 and 97.5 %
+    quantiles and min - max. The range is computed for any n >= 1 (with one person it is that person's value);
+    ``reliable`` only marks decades with at least ``min_size`` people."""
 
     rows = []
     for parameter in parameters:
@@ -152,8 +153,8 @@ def decade_norms(healthy: pd.DataFrame, parameters: Sequence[str], min_size: int
             reliable = len(values) >= min_size
             rows.append({"parameter": parameter, "decade": decade, "n": len(values),
                          "median": values.median() if len(values) else np.nan,
-                         "p2_5": values.quantile(0.025) if reliable else np.nan,
-                         "p97_5": values.quantile(0.975) if reliable else np.nan,
+                         "p2_5": values.quantile(0.025) if len(values) else np.nan,
+                         "p97_5": values.quantile(0.975) if len(values) else np.nan,
                          "min": values.min() if len(values) else np.nan,
                          "max": values.max() if len(values) else np.nan, "reliable": reliable})
     return pd.DataFrame(rows)
@@ -190,15 +191,20 @@ def norms_by_age_model(healthy: pd.DataFrame, trends: pd.DataFrame, parameters: 
     return pd.DataFrame(rows)
 
 
-def outside_norms(patients: pd.DataFrame, norms: pd.DataFrame, parameters: Sequence[str]) -> pd.DataFrame:
-    """Number of patients below / above the normal range (2.5-97.5 %) of their decade."""
+def outside_norms(patients: pd.DataFrame, norms: pd.DataFrame, parameters: Sequence[str],
+                  low_column: str = "p2_5", high_column: str = "p97_5") -> pd.DataFrame:
+    """Number of patients below / above the normal range (2.5-97.5 %) of their decade.
+
+    ``norms`` is ``decade_norms`` by default; pass ``low_column="q2.5", high_column="q97.5"`` for
+    ``norms_by_age_model``."""
 
     rows = []
     for parameter in parameters:
-        m = norms.loc[norms["parameter"] == parameter].set_index("decade")
+        m = norms.loc[norms["parameter"] == parameter]
+        m = m.set_index(m["decade"].astype(str))
         pts = patients.dropna(subset=[parameter])
-        low = pts["decade"].astype(str).map(m["q2.5"]).astype(float)
-        high = pts["decade"].astype(str).map(m["q97.5"]).astype(float)
+        low = pts["decade"].astype(str).map(m[low_column]).astype(float)
+        high = pts["decade"].astype(str).map(m[high_column]).astype(float)
         rows.append({"parameter": parameter, "below": int((pts[parameter] < low).sum()),
                      "above": int((pts[parameter] > high).sum()), "n_patients": len(pts)})
     return pd.DataFrame(rows)
@@ -354,7 +360,8 @@ def analyse(main_set: pd.DataFrame, parameters: Sequence[str], expected_directio
     tables["age_trends"] = trends
     tables["decade_norms"] = decade_norms(healthy, parameters)
     tables["norms_by_age_model"] = norms_by_age_model(healthy, trends, parameters)
-    tables["outside_norms"] = outside_norms(patients, tables["norms_by_age_model"], parameters)
+    # normal range = healthy people of the patient's own decade (norms_by_age_model is kept for comparison)
+    tables["outside_norms"] = outside_norms(patients, tables["decade_norms"], parameters)
     log("tests and norms done")
 
     feature_sets = {feature_name: features, f"{feature_name} + vek": features + ["age"], "len vek": ["age"]}
