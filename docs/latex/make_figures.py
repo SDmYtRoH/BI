@@ -46,7 +46,7 @@ plt.rcParams.update({
 LABELS = {
     "tremor_amplitude": "amplitúda trasu",
     "tremor_amplitude_worse_hand": "amplitúda trasu horšej ruky",
-    "movement_amplitude": "pomalé korekcie sily",
+    "movement_amplitude": "kolísanie sily",
     "tremor_to_movement": "podiel trasu",
     "tremor_frequency_hz": "frekvencia trasu",
     "tremor_prominence": "rytmickosť trasu",
@@ -94,21 +94,20 @@ def figure_parameters():
     ef = people("exact_force")
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 11 * CM))
     axes = axes.ravel()
-    strip(axes[0], ef, "movement_amplitude", "pomalé korekcie sily", "amplitúda 0–4 Hz [×10⁻⁵]", 1e5, log=True)
-    strip(axes[1], ef, "tremor_amplitude", "amplitúda trasu", "amplitúda 4–15 Hz [×10⁻⁵]", 1e5, log=True)
-    strip(axes[2], ef, "mean_force", "sila prstov", "priemerná sila [×10⁻³]", 1e3)
-    strip(axes[3], ef, "tremor_to_movement", "podiel trasu", "tras / pomalé korekcie")
+    strip(axes[0], ef, "movement_amplitude", "kolísanie sily", "amplitúda 0–4 Hz [×10⁻⁵]", 1e5, log=True)
+    strip(axes[1], ef, "tremor_amplitude", "tras", "amplitúda 4–15 Hz [×10⁻⁵]", 1e5, log=True)
+    strip(axes[2], ef, "tremor_amplitude_worse_hand", "tras horšej ruky", "amplitúda 4–15 Hz [×10⁻⁵]", 1e5,
+          log=True)
+    strip(axes[3], ef, "mean_force", "sila prstov", "priemerná sila [×10⁻³]", 1e3)
     fig.tight_layout(h_pad=1.0, w_pad=2.0)
     fig.savefig(FIG / "obr_ef_parametre.pdf")
     plt.close(fig)
 
     rh = people("rhythm")
-    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 11 * CM))
-    axes = axes.ravel()
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 5.8 * CM))
     strip(axes[0], rh, "press_rate_hz", "tempo", "stlačenia za sekundu")
     strip(axes[1], rh, "balance", "rovnováha rúk", "slabšia / silnejšia ruka")
     strip(axes[2], rh, "sync_lag_ms", "oneskorenie medzi rukami", "ms", log=True)
-    strip(axes[3], rh, "amplitude_strong", "sila silnejšej ruky", "relatívna sila")
     fig.tight_layout(h_pad=1.0, w_pad=2.0)
     fig.savefig(FIG / "obr_rytmus_parametre.pdf")
     plt.close(fig)
@@ -116,13 +115,14 @@ def figure_parameters():
 
 def norm_panel(ax, test, column, title, ylabel, scale=1.0, log=False):
     table = people(test)
-    norms = pd.read_csv(OUT / test / "analysis" / "norms_by_age_model.csv")
+    # normal range of each decade = healthy people of that decade only
+    norms = pd.read_csv(OUT / test / "analysis" / "decade_norms.csv")
     norms = norms[norms["parameter"] == column].copy()
     norms["start"] = norms["decade"].str.slice(0, 2).astype(int)
     edges = np.r_[norms["start"].to_numpy(), norms["start"].iloc[-1] + 10]
-    low = np.r_[norms["q2.5"].to_numpy(), norms["q2.5"].iloc[-1]] * scale
-    high = np.r_[norms["q97.5"].to_numpy(), norms["q97.5"].iloc[-1]] * scale
-    mid = np.r_[norms["q50"].to_numpy(), norms["q50"].iloc[-1]] * scale
+    low = np.r_[norms["p2_5"].to_numpy(), norms["p2_5"].iloc[-1]] * scale
+    high = np.r_[norms["p97_5"].to_numpy(), norms["p97_5"].iloc[-1]] * scale
+    mid = np.r_[norms["median"].to_numpy(), norms["median"].iloc[-1]] * scale
     ax.fill_between(edges, low, high, step="post", color=HEALTHY, alpha=0.13, linewidth=0,
                     label="norma (95 % zdravých)")
     ax.step(edges, mid, where="post", color=HEALTHY, linewidth=1.4, label="medián zdravých")
@@ -142,7 +142,7 @@ def norm_panel(ax, test, column, title, ylabel, scale=1.0, log=False):
 
 def figure_norms():
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 11.5 * CM))
-    norm_panel(axes[0, 0], "exact_force", "movement_amplitude", "Exact Force: pomalé korekcie sily",
+    norm_panel(axes[0, 0], "exact_force", "movement_amplitude", "Exact Force: kolísanie sily",
                "amplitúda 0–4 Hz [×10⁻⁵]", 1e5, log=True)
     norm_panel(axes[0, 1], "exact_force", "mean_force", "Exact Force: sila prstov",
                "priemerná sila [×10⁻³]", 1e3)
@@ -190,7 +190,8 @@ def figure_classifier():
 def figure_ablation():
     table = pd.read_csv(OUT / "combined" / "ablation_factors_with_age.csv")
     table = table.sort_values("auc_alone")
-    names = table["group"].str.replace("rytmus:", "Rhythm:").str.replace("EF:", "Exact Force:").to_list()
+    names = (table["group"].str.replace("rytmus:", "Rhythm:").str.replace("EF:", "Exact Force:")
+             .str.replace("pomalé korekcie sily", "kolísanie sily").to_list())
     colors = ["#444444" if n == "vek" else (EF_COLOR if n.startswith("Exact") else RH_COLOR) for n in names]
     fig, ax = plt.subplots(figsize=(WIDTH, 8.4 * CM))
     y = np.arange(len(table))
