@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import pickle
+import struct
 import sys
 import tempfile
 import unittest
@@ -12,12 +14,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import numpy as np  # noqa: E402
+
+from rehapiano.common.config import SOURCE_CHANNELS  # noqa: E402
 from rehapiano.common.io.final_export import (  # noqa: E402
+    build_export_manifest,
     final_export_available,
     load_study_metadata,
     read_final_export,
 )
 from rehapiano.common.io.metadata import METADATA_COLUMNS  # noqa: E402
+from rehapiano.common.io.reader import read_raw_attempts  # noqa: E402
 
 MEASUREMENT_P = "11111111-1111-1111-1111-111111111111"
 MEASUREMENT_H = "22222222-2222-2222-2222-222222222222"
@@ -76,6 +83,33 @@ class FinalExportTest(unittest.TestCase):
                      f"{MEASUREMENT_H}_{EF_HEALTHY}.pkl\n")
         with self.assertRaises(ValueError):
             read_final_export({**self.folders, "laboratory": folder})
+
+
+class ExportFilesTest(FinalExportTest):
+    def write_pkl(self, folder: Path, name: str, attempts) -> Path:
+        (folder / "steps").mkdir(exist_ok=True)
+        path = folder / "steps" / name
+        with open(path, "wb") as handle:
+            pickle.dump(attempts, handle)
+        return path
+
+    def test_pkl_reader_decodes_timestamps_and_channels(self) -> None:
+        ms = 1794211291276
+        as_float = struct.unpack("<d", struct.pack("<q", ms))[0]
+        values = [float(i) / 8 for i in range(16)]
+        path = self.write_pkl(self.folders["community"], f"{MEASUREMENT_H}_{EF_HEALTHY}.pkl",
+                              [[(as_float, values), (struct.unpack("<d", struct.pack("<q", ms + 1))[0], values)]])
+        (timestamps, channels), = read_raw_attempts(path)
+        np.testing.assert_array_equal(timestamps, [ms, ms + 1])
+        np.testing.assert_allclose(channels[0], np.array(values)[SOURCE_CHANNELS])
+
+    def test_manifest_points_to_pkl_and_reports_missing_files(self) -> None:
+        self.write_pkl(self.folders["community"], f"{MEASUREMENT_H}_{EF_HEALTHY}.pkl", [])
+        labelled, _ = load_study_metadata(self.folders, "missing.csv", [], "missing.csv")
+        manifest, unmatched = build_export_manifest(labelled, self.folders, [EF_HEALTHY, EF_PATIENT], "EXACT_FORCE")
+        self.assertEqual(list(manifest["patient_id"]), ["091101"])
+        self.assertTrue(manifest["file_path"].iloc[0].endswith(".pkl"))
+        self.assertEqual(list(unmatched["reason"]), ["missing_file"])
 
 
 if __name__ == "__main__":

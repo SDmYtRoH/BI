@@ -24,11 +24,10 @@ from rehapiano.rhythm.presses import (  # noqa: E402
     extract_measurement_rhythm_features,
     extract_measurement_rhythm_parameters,
 )
-from rehapiano.common.io.final_export import load_study_metadata  # noqa: E402
+from rehapiano.common.io.final_export import build_study_manifest, load_study_metadata  # noqa: E402
 from rehapiano.common.io.metadata import (  # noqa: E402
     add_demographics,
     build_inventory,
-    build_manifest,
     label_patients,
     read_all_metadata,
     read_metadata,
@@ -66,8 +65,8 @@ def main() -> None:
     metadata, source = load_study_metadata(config.FINAL_EXPORT_DIRS, arguments.full_csv, arguments.update_csvs,
                                            arguments.patients_csv, legacy=arguments.legacy_metadata)
     logger.info("Metadata source: %s (%d rows)", source, len(metadata))
-    manifest, unmatched = build_manifest(metadata, arguments.measurements_dir, rhythm_config.RHYTHM_STEP_IDS,
-                                         step_type=rhythm_config.RHYTHM_STEP_TYPE)
+    manifest, unmatched = build_study_manifest(metadata, source, config.FINAL_EXPORT_DIRS, arguments.measurements_dir,
+                                               rhythm_config.RHYTHM_STEP_IDS, rhythm_config.RHYTHM_STEP_TYPE)
     manifest = add_demographics(manifest)
     to_process = manifest.head(arguments.limit) if arguments.limit else manifest
 

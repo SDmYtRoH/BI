@@ -19,12 +19,13 @@ data/
 
 **Metadáta.** Ak existujú priečinky `final_pre_studentov_*`, kód berie metadáta (osoby, merania, kroky hry) iba
 z nich: `merania.csv` + `pacienti.csv` / `ucastnici.csv`. Kľúčom je `(measurement_id, step_id)`, `step_id` je
-v názve súboru `steps/<measurement_id>_<step_id>.pkl`. Signály sa naďalej čítajú zo súborov `results_*`
-(rovnaké predspracovanie a kontroly kvality), súbory `.pkl` sa nepoužívajú. Staršie exporty
+v názve súboru `steps/<measurement_id>_<step_id>.pkl`. Signály sa čítajú zo súborov `steps/*.pkl`: obsahujú
+tie isté vzorky ako pôvodné súbory `results_*` (overené na dátach), ale existujú pre každý krok, aj pre pacientov
+z roku 2026, ktorých súbory `results_*` chýbajú. Predspracovanie a kontroly kvality sa nemenia. Staršie exporty
 (`dataset_full.csv`, `dataset_patients.csv`, `dataset_*_en.csv`) sa použijú len s prepínačom
 `--legacy-metadata` skriptov `build_exact_force.py` a `build_rhythm.py`.
 
-Súbory `results_*` sa hľadajú rekurzívne, takže štruktúra podpriečinkov v `RehaPiano/` môže byť ľubovoľná.
+V režime `--legacy-metadata` sa súbory `results_*` hľadajú rekurzívne, takže štruktúra podpriečinkov v `RehaPiano/` môže byť ľubovoľná.
 Cesty sú nastavené v `src/rehapiano/common/config.py` (`FINAL_EXPORT_DIRS`).
 
 **Výber zdravých.** Súbor `data/participant_labels.csv` (zdraví bez ťažkostí podľa dotazníka) je v gite.

@@ -5,10 +5,11 @@ measurements, healthy laboratory volunteers). Every folder holds ``merania.csv``
 step) and a table of people (``pacienti.csv`` or ``ucastnici.csv``); the signals of a step are in
 ``steps/<measurement_id>_<step_id>.pkl``.
 
-Only the metadata are taken from the export. The signals are still read from the original ``results_*``
-files, which are matched by ``(measurement_id, step_id)`` exactly as before, so the preprocessing and the
-quality checks do not change. The export replaces ``dataset_full.csv``, ``dataset_patients.csv`` and the
-later ``dataset_*_en.csv`` corrections: it lists exactly the people and measurements that belong to the study.
+The export replaces ``dataset_full.csv``, ``dataset_patients.csv`` and the later ``dataset_*_en.csv``
+corrections: it lists exactly the people and measurements that belong to the study. The signals are read
+from its ``steps/*.pkl`` files. They hold the same samples as the original ``results_*`` files (checked on
+the data: identical timestamps and values), but the export has a file for every step, also for the 2026
+patients whose ``results_*`` files are missing. Preprocessing and quality checks do not change.
 """
 
 from __future__ import annotations
@@ -18,7 +19,16 @@ from typing import Mapping, Tuple, Union
 
 import pandas as pd
 
-from rehapiano.common.io.metadata import METADATA_COLUMNS, label_patients, read_all_metadata, read_metadata
+from rehapiano.common.config import MATCH_KEY
+from rehapiano.common.io.metadata import (
+    METADATA_COLUMNS,
+    UNMATCHED_COLUMNS,
+    filter_target_steps,
+    label_patients,
+    read_all_metadata,
+    read_metadata,
+    to_project_relative,
+)
 
 PathLike = Union[str, Path]
 
@@ -90,3 +100,48 @@ def load_study_metadata(final_dirs: Mapping[str, PathLike], full_csv: PathLike, 
         metadata, patients = read_final_export(final_dirs)
         return label_patients(metadata, patients), "final_pre_studentov"
     return label_patients(read_all_metadata(full_csv, update_csvs), read_metadata(patients_csv)), "dataset_full.csv"
+
+
+def build_export_manifest(metadata: pd.DataFrame, folders: Mapping[str, PathLike], step_ids, step_type: str
+                          ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Manifest in the format of ``metadata.build_manifest``, with the export ``.pkl`` files as recordings.
+
+    ``metadata`` is the output of :func:`load_study_metadata`. A metadata row of ``step_type`` / ``step_ids``
+    whose file is missing is reported in ``unmatched`` with the reason ``missing_file``.
+    """
+
+    files = {}
+    for folder in folders.values():
+        for path in (Path(folder) / "steps").glob("*.pkl"):
+            files[path.stem] = path
+    target = filter_target_steps(metadata, step_ids, step_type)
+    rows, unmatched = [], []
+    for record in target.to_dict("records"):
+        path = files.get(f"{record['measurement_id']}_{record['step_id']}")
+        if path is None:
+            unmatched.append({"file_path": "", "file_uuid": record["measurement_id"],
+                              "payload_step_id": record["step_id"], "reason": "missing_file",
+                              "detail": "no steps/*.pkl for this metadata row"})
+            continue
+        if record["n_metadata_rows"] > 1:
+            unmatched.append({"file_path": to_project_relative(path), "file_uuid": record["measurement_id"],
+                              "payload_step_id": record["step_id"], "reason": "multiple_matches", "detail": ""})
+            continue
+        rows.append({"file_path": to_project_relative(path), "file_uuid": record["measurement_id"], **record})
+    manifest = pd.DataFrame(rows).drop_duplicates(MATCH_KEY).rename(columns={"hand": "metadata_hand"})
+    if not manifest.empty:
+        manifest = manifest.drop(columns="n_metadata_rows").sort_values(["patient_id", "timestamp", "file_path"])
+        leading = ["file_path", "file_uuid", "patient_id", "measurement_id", "step_id", "step_type", "is_patient"]
+        manifest = manifest[leading + [c for c in manifest.columns if c not in leading]]
+    return manifest.reset_index(drop=True), pd.DataFrame(unmatched, columns=UNMATCHED_COLUMNS)
+
+
+def build_study_manifest(metadata: pd.DataFrame, source: str, final_dirs: Mapping[str, PathLike],
+                         measurements_dir: PathLike, step_ids, step_type: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Export ``.pkl`` files for metadata from the export, ``results_*`` files otherwise."""
+
+    from rehapiano.common.io.metadata import build_manifest
+
+    if source == "final_pre_studentov":
+        return build_export_manifest(metadata, final_dirs, step_ids, step_type)
+    return build_manifest(metadata, measurements_dir, step_ids, step_type)

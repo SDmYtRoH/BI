@@ -28,11 +28,10 @@ from rehapiano.exact_force.aggregation import (  # noqa: E402
 )
 from rehapiano.exact_force.features.finger import extract_measurement_finger_features  # noqa: E402
 from rehapiano.exact_force.features.noise import estimate_sensor_noise  # noqa: E402
-from rehapiano.common.io.final_export import load_study_metadata  # noqa: E402
+from rehapiano.common.io.final_export import build_study_manifest, load_study_metadata  # noqa: E402
 from rehapiano.common.io.metadata import (  # noqa: E402
     add_demographics,
     build_inventory,
-    build_manifest,
     filter_target_steps,
     label_patients,
     read_all_metadata,
@@ -145,8 +144,8 @@ def main() -> None:
     metadata, source = load_study_metadata(config.FINAL_EXPORT_DIRS, arguments.full_csv, arguments.update_csvs,
                                            arguments.patients_csv, legacy=arguments.legacy_metadata)
     logger.info("Metadata source: %s (%d rows)", source, len(metadata))
-    manifest, unmatched = build_manifest(metadata, arguments.measurements_dir, arguments.step_ids,
-                                         ef_config.STEP_TYPE)
+    manifest, unmatched = build_study_manifest(metadata, source, config.FINAL_EXPORT_DIRS, arguments.measurements_dir,
+                                               arguments.step_ids, ef_config.STEP_TYPE)
     manifest = add_demographics(manifest)
     target = filter_target_steps(metadata, arguments.step_ids, ef_config.STEP_TYPE)
     target_keys = target[config.MATCH_KEY].drop_duplicates()
