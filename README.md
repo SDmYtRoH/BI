@@ -1,6 +1,6 @@
 # RehaPiano: analýza testov EXACT_FORCE a rytmus (RHYTHM)
 
-Spoločný projekt (D. Sholtys, M. Kuznietsov) pre dve hry zariadenia RehaPiano:
+Spoločný projekt (D. Sholtys, M. Kuznietsov, M. Holovchyk) pre dve hry zariadenia RehaPiano:
 
 | Test | Čo osoba robí | Analýza |
 |---|---|---|
