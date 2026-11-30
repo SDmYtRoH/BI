@@ -28,5 +28,9 @@ tie isté vzorky ako pôvodné súbory `results_*` (overené na dátach), ale ex
 V režime `--legacy-metadata` sa súbory `results_*` hľadajú rekurzívne, takže štruktúra podpriečinkov v `RehaPiano/` môže byť ľubovoľná.
 Cesty sú nastavené v `src/rehapiano/common/config.py` (`FINAL_EXPORT_DIRS`).
 
+**Výber pacientov.** Do analýzy vstupujú len pacienti s parézou ruky podľa otázky `q9_pareza` v `pacienti.csv`
+(ľahká, stredne ťažká alebo ťažká paréza). Pacienti „bez postihnutia“ alebo len s „iné (tremor alebo ataxia)“ sa
+nepoužijú. Pravidlo je v `src/rehapiano/common/config.py` (`PATIENT_INCLUSION_*`).
+
 **Výber zdravých.** Súbor `data/participant_labels.csv` (zdraví bez ťažkostí podľa dotazníka) je v gite.
 Zhoduje sa s otázkou `dotaznik_ochorenie` v `ucastnici.csv`; pri nových zdravých osobách ho treba doplniť.

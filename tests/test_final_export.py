@@ -112,5 +112,15 @@ class ExportFilesTest(FinalExportTest):
         self.assertEqual(list(unmatched["reason"]), ["missing_file"])
 
 
+class PatientInclusionTest(unittest.TestCase):
+    def test_only_patients_with_hand_paresis(self) -> None:
+        import pandas as pd
+        from rehapiano.common.io.final_export import included_patients
+        people = pd.DataFrame({"patient_id": list("ABCDEF"), "q9_pareza": [
+            "ľahká paréza", "ťažká paréza", "stredne ťažká paréza | iné (tremor alebo ataxia)",
+            "bez postihnutia", "iné (tremor alebo ataxia)", None]})
+        self.assertEqual(included_patients(people), {"A", "B", "C"})
+
+
 if __name__ == "__main__":
     unittest.main()
