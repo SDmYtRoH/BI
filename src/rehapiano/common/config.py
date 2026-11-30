@@ -31,6 +31,11 @@ FINAL_EXPORT_DIRS = {
     "community": MEASUREMENTS_DIR / "final_pre_studentov_zdravi",  # healthy, measuring centre 9.9. and 9.-13.11.2026
     "laboratory": MEASUREMENTS_DIR / "final_pre_studentov_laboratorium",  # healthy, TUKE laboratory, February 2025
 }
+# Patients are included by the clinical form, question q9 "Stupeň parézy" (instruction of the clinical team):
+# only patients with a paresis of the hand (light, moderate or severe; also combined with tremor or ataxia).
+# Patients "bez postihnutia" or only "iné (tremor alebo ataxia)" are left out of the analysis.
+PATIENT_INCLUSION_COLUMN = "q9_pareza"
+PATIENT_INCLUSION_PATTERN = r"paréza"  # ľahká / stredne ťažká / ťažká paréza
 # Questionnaire screening of the healthy group (week 2, M. Holovcyk): eligible_comparison =
 # healthy without a reported condition affecting the hands, or a patient.
 PARTICIPANT_LABELS_CSV = DATA_DIR / "participant_labels.csv"

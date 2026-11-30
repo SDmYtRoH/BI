@@ -19,7 +19,7 @@ from typing import Mapping, Tuple, Union
 
 import pandas as pd
 
-from rehapiano.common.config import MATCH_KEY
+from rehapiano.common.config import MATCH_KEY, PATIENT_INCLUSION_COLUMN, PATIENT_INCLUSION_PATTERN
 from rehapiano.common.io.metadata import (
     METADATA_COLUMNS,
     UNMATCHED_COLUMNS,
@@ -67,13 +67,28 @@ def read_cohort(folder: PathLike) -> pd.DataFrame:
     return rows[METADATA_COLUMNS].copy()
 
 
+def included_patients(people: pd.DataFrame, column: str = PATIENT_INCLUSION_COLUMN,
+                      pattern: str = PATIENT_INCLUSION_PATTERN) -> set:
+    """IDs of patients that enter the analysis: the answer in ``column`` (q9, degree of paresis) matches
+    ``pattern`` (a paresis of the hand). A patient without the column is kept."""
+
+    if column not in people.columns:
+        return set(people["patient_id"])
+    answer = people[column].fillna("")
+    return set(people.loc[answer.str.contains(pattern, regex=True), "patient_id"])
+
+
 def read_final_export(folders: Mapping[str, PathLike]) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """``(metadata, patients)`` in the format of ``dataset_full.csv`` / ``dataset_patients.csv``.
 
     ``folders`` maps a cohort name to its folder; the cohort ``"patients"`` marks the patient rows.
+    Only patients selected by :func:`included_patients` are kept.
     """
 
     frames = {name: read_cohort(folder) for name, folder in folders.items()}
+    if "patients" in frames:
+        keep = included_patients(read_people(folders["patients"]))
+        frames["patients"] = frames["patients"][frames["patients"]["patient_id"].isin(keep)].reset_index(drop=True)
     metadata = pd.concat(frames.values(), ignore_index=True)
     shared = set(frames.get("patients", pd.DataFrame(columns=["patient_id"]))["patient_id"]) & set(
         pd.concat([frame for name, frame in frames.items() if name != "patients"] or [pd.DataFrame(
