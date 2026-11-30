@@ -15,13 +15,13 @@
 
 Práca sa zaoberá analýzou dát z rehabilitačného zariadenia RehaPiano, ktoré meria silu stlačenia každého
 z desiatich prstov. Analyzovali sme dve cvičenia: \ef{}, pri ktorom človek drží rovnomernú silu, a Rhythm,
-pri ktorom čo najrýchlejšie stláča a uvoľňuje obe ruky. Dáta obsahujú merania 138 zdravých osôb a 74 pacientov.
+pri ktorom čo najrýchlejšie stláča a uvoľňuje obe ruky. Dáta obsahujú merania 138 zdravých osôb a 46 pacientov.
 Pre každé cvičenie
 sme vypočítali desať parametrov pre každú osobu, stanovili hypotézy o rozdieloch medzi zdravými a pacientmi a overili ich
 neparametrickými testami s Holmovou korekciou, a to aj po zohľadnení veku. U zdravých sme opísali zmeny parametrov s vekom a stanovili normálne rozsahy hodnôt. Na rozlíšenie zdravých a pacientov sme použili logistickú regresiu
 a ablačnou analýzou určili prínos jednotlivých faktorov. V cvičení \ef{} majú pacienti aj pri rovnakom veku väčšie kolísanie sily, silnejší
 tras a menšiu silu prstov. V cvičení Rhythm stláčajú pomalšie, menej súčasne a s väčším rozdielom v sile medzi rukami.
-Cvičenie Exact Force rozlišuje skupiny s AUC 0,76, cvičenie Rhythm s AUC 0,78 a obe cvičenia spolu s AUC 0,81, kým samotný
+Cvičenie Exact Force rozlišuje skupiny s AUC 0,79, cvičenie Rhythm s AUC 0,88 a obe cvičenia spolu s AUC 0,89, kým samotný
 vek len s AUC 0,68. Cvičenia zachytávajú odlišné prejavy ochorenia a navzájom sa dopĺňajú. Hlavným obmedzením je, že
 mladší a starší zdraví boli zmeraní na rôznych miestach a v rôznych podmienkach, preto zmeny parametrov s vekom
 môžu čiastočne odrážať rozdiely medzi meraniami.
@@ -91,8 +91,8 @@ patrí k jednému meraniu osoby a jednému cvičeniu. Z dostupných cvičení sm
 Zdraví účastníci sú osoby, ktoré v dotazníku neuviedli žiadne ochorenie ani ťažkosti s rukami. Z celkovo
 167 zdravých túto podmienku spĺňa 138 a iba tých zahŕňame do analýzy. Kontrolná analýza so všetkými
 167 zdravými viedla k takmer rovnakým záverom. Mladší zdraví pochádzajú z meraní na TUKE v roku 2025, starší
-väčšinou z meracieho centra (september a november 2026). Skupinu pacientov tvorí 74 osôb z nemocnice. Každá osoba absolvovala obe cvičenia
-a 37 pacientov bolo zmeraných dvakrát, typicky s odstupom jedného týždňa. Základné údaje o skupinách uvádza
+väčšinou z meracieho centra (september a november 2026). Skupinu pacientov tvorí 46 osôb z nemocnice, ktoré majú podľa lekárskeho dotazníka parézu ruky. Každá osoba absolvovala obe cvičenia
+a 31 pacientov bolo zmeraných dvakrát, typicky s odstupom jedného týždňa. Základné údaje o skupinách uvádza
 tabuľka~\ref{tab:skupiny}.
 
 \begin{table}[H]
@@ -103,14 +103,14 @@ tabuľka~\ref{tab:skupiny}.
 \toprule
  & zdraví & pacienti \\
 \midrule
-počet osôb & 138 & 74 \\
-vek, medián (rozsah) & 57 (18 -- 85) & 67 (24 -- 89) \\
-počet osôb nad 50 rokov & 74 & 64 \\
+počet osôb & 138 & 46 \\
+vek, medián (rozsah) & 57 (18 -- 85) & 66,5 (24 -- 88) \\
+počet osôb nad 50 rokov & 74 & 39 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Medián veku zdravých je 57 rokov a pacientov 67 rokov, preto všetky rozdiely overujeme aj po zohľadnení veku. Mladší a starší zdraví boli zmeraní
+Medián veku zdravých je 57 rokov a pacientov 66,5 roka, preto všetky rozdiely overujeme aj po zohľadnení veku. Mladší a starší zdraví boli zmeraní
 na rôznych miestach a v rôznych podmienkach, preto zmeny parametrov s vekom môžu čiastočne odrážať rozdiely
 medzi meraniami.
 
@@ -185,7 +185,7 @@ pre každý faktor natrénovali model, ktorý používa iba tento faktor.
 
 Cvičenia sme porovnali podľa toho, ako veľmi sa v nich líšia zdraví a pacienti, či ich parametre navzájom súvisia,
 ktorých pacientov rozpozná klasifikátor každého cvičenia a ako sa výsledky zopakujú pri druhom meraní.
-Opakovateľnosť sme určili u 37 pacientov zmeraných dvakrát pomocou koeficientu ICC~\cite{koo2016}.
+Opakovateľnosť sme určili u 31 pacientov zmeraných dvakrát pomocou koeficientu ICC~\cite{koo2016}.
 
 \subsection{Použité nástroje}
 
@@ -209,10 +209,11 @@ Tabuľka~\ref{tab:ef} uvádza potvrdené rozdiely v cvičení \ef{} a obrázok~\
 \toprule
 parameter & čo meria & zdraví & pacienti \\
 \midrule
-kolísanie sily [$\times 10^{-5}$] & ako veľmi kolíše sila, ktorú má človek držať rovnomerne & 5,4 & 11,5 \\
-tras [$\times 10^{-5}$] & sila rýchleho nevedomého chvenia prstov & 0,81 & 1,33 \\
-tras horšej ruky [$\times 10^{-5}$] & to isté na ruke s výraznejším trasom & 0,93 & 1,52 \\
-sila prstov [$\times 10^{-3}$] & priemerná sila, ktorou človek tlačí & 20,0 & 19,2 \\
+kolísanie sily [$\times 10^{-5}$] & ako veľmi kolíše sila, ktorú má človek držať rovnomerne & 5,4 & 14,1 \\
+tras [$\times 10^{-5}$] & sila rýchleho nevedomého chvenia prstov & 0,81 & 1,35 \\
+tras horšej ruky [$\times 10^{-5}$] & to isté na ruke s výraznejším trasom & 0,93 & 1,60 \\
+sila prstov [$\times 10^{-3}$] & priemerná sila, ktorou človek tlačí & 20,0 & 18,9 \\
+rovnováha síl rúk & sila slabšej ruky v pomere k silnejšej (1 = rovnaká sila) & 0,94 & 0,87 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -225,12 +226,12 @@ je medián skupiny. Grafy kolísania sily a trasu majú logaritmickú os.}
 \label{fig:ef}
 \end{figure}
 
-Pacienti majú v cvičení \ef{} približne dvakrát väčšie kolísanie sily a asi o 65~\% silnejší tras ako zdraví.
-Platí to aj vtedy, keď porovnáme ľudí rovnakého veku. Pacienti tiež tlačia o niečo menšou silou, asi o 4~\%.
-Tento rozdiel je malý, ale platí aj pri rovnakom veku.
+Pacienti majú v cvičení \ef{} približne 2,6-krát väčšie kolísanie sily a asi o 67~\% silnejší tras ako zdraví.
+Platí to aj vtedy, keď porovnáme ľudí rovnakého veku. Pacienti tiež tlačia o niečo menšou silou, asi o 5~\%, a ich slabšia ruka tlačí v pomere k silnejšej menej.
+Tieto rozdiely sú malé, ale platia aj pri rovnakom veku.
 
-Kolísanie sily aj tras súvisia so silou, ktorou človek tlačí. Keď porovnáme ľudí s rovnakou silou prstov, rozdiel
-v kolísaní sily a v trase už nie je štatisticky významný.
+Kolísanie sily aj tras súvisia so silou, ktorou človek tlačí. Keď porovnáme ľudí s rovnakou silou prstov, kolísanie
+sily zostáva u pacientov väčšie, rozdiel v trase však už nie je štatisticky významný.
 
 \subsection{Hypotézy pre cvičenie Rhythm}
 
@@ -244,9 +245,9 @@ Tabuľka~\ref{tab:rytmus} uvádza potvrdené rozdiely v cvičení Rhythm a obrá
 \toprule
 parameter & čo meria & zdraví & pacienti \\
 \midrule
-tempo & počet stlačení za sekundu & 2,5 & 1,7 \\
-rovnováha rúk & sila slabšej ruky v pomere k silnejšej (1 = rovnaká sila) & 0,84 & 0,75 \\
-oneskorenie medzi rukami [ms] & o koľko neskôr stlačí druhá ruka & 20 & 22,5 \\
+tempo & počet stlačení za sekundu & 2,5 & 1,5 \\
+rovnováha rúk & sila slabšej ruky v pomere k silnejšej (1 = rovnaká sila) & 0,84 & 0,61 \\
+oneskorenie medzi rukami [ms] & o koľko neskôr stlačí druhá ruka & 20 & 32,5 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -259,13 +260,12 @@ je medián skupiny. Oneskorenie medzi rukami má logaritmickú os.}
 \label{fig:rytmus}
 \end{figure}
 
-Pacienti stláčajú pomalšie, približne 1,7 stlačenia za sekundu oproti 2,5 u zdravých. Ich slabšia ruka tlačí
+Pacienti stláčajú pomalšie, približne 1,5 stlačenia za sekundu oproti 2,5 u zdravých. Ich slabšia ruka tlačí
 v pomere k silnejšej menej ako u zdravých a ruky stláčajú o niečo menej súčasne. Všetky tri rozdiely platia aj
 pri rovnakom veku.
 
-Rozdiel v rovnováhe rúk zostáva aj vtedy, keď porovnáme ľudí s rovnakým tempom. Je to preto najspoľahlivejší
-rozdiel v cvičení Rhythm. Oneskorenie medzi rukami súvisí s tempom: pri rovnakom tempe sa v ňom pacienti a zdraví
-už významne nelíšia.
+Rozdiel v rovnováhe rúk aj v oneskorení medzi rukami zostáva aj vtedy, keď porovnáme ľudí s rovnakým tempom.
+Najspoľahlivejším rozdielom v cvičení Rhythm je rovnováha rúk.
 
 \subsection{Normálne hodnoty podľa veku}
 
@@ -277,8 +277,8 @@ Rovnováha rúk a tras sa s vekom nemenia. Rozdiel medzi pacientmi a zdravými v
 nevzniká tým, že pacienti sú starší.
 
 Normálne rozsahy pre každú dekádu uvádzajú tabuľky~\ref{tab:normy} a~\ref{tab:normy_rh} a obrázok~\ref{fig:normy}
-ich porovnáva s hodnotami pacientov. Najviac pacientov mimo normy je pri rovnováhe rúk (31 zo 74 pod normou), pri trase
-(28 nad normou) a pri oneskorení medzi rukami (28 nad normou). V dekádach 30 -- 59 rokov je len 5 až 7 zdravých
+ich porovnáva s hodnotami pacientov. Najviac pacientov mimo normy je pri rovnováhe rúk (25 zo 46 pod normou), pri oneskorení
+medzi rukami (22 nad normou) a pri sile prstov (19 pod normou). V dekádach 30 -- 59 rokov je len 5 až 7 zdravých
 a v dekáde 80 -- 89 rokov iba jeden. Normy týchto dekád sú preto veľmi úzke a mimo nich je väčšina pacientov
 z týchto dekád. Mimo normy je z definície aj 5~\% zdravých, takže jedna hodnota mimo normy ešte neznamená ochorenie.
 
@@ -299,7 +299,7 @@ dekáda & zdraví & kolísanie sily [$\times 10^{-5}$] & tras [$\times 10^{-5}$]
 70 -- 79 & 34 & 6,8 (3,3 -- 50,0) & 0,92 (0,48 -- 3,41) & 21,4 (17,4 -- 26,0) \\
 80 -- 89 & 1 & 15,0 & 1,07 & 19,9 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{pacienti mimo normy}} & 24 nad, 5 pod & 28 nad, 4 pod & 23 pod, 5 nad \\
+\multicolumn{2}{@{}l}{\textbf{pacienti mimo normy}} & 17 nad, 2 pod & 17 nad, 2 pod & 19 pod, 2 nad \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -321,7 +321,7 @@ dekáda & zdraví & tempo [stlačenia/s] & rovnováha rúk & oneskorenie medzi r
 70 -- 79 & 34 & 2,09 (0,78 -- 3,16) & 0,86 (0,64 -- 0,99) & 20 (10 -- 46) \\
 80 -- 89 & 1 & 1,18 & 0,95 & 10 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{pacienti mimo normy}} & 22 pod, 8 nad & 31 pod, 4 nad & 28 nad, 2 pod \\
+\multicolumn{2}{@{}l}{\textbf{pacienti mimo normy}} & 19 pod, 5 nad & 25 pod, 1 nad & 22 nad, 1 pod \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -337,14 +337,14 @@ len čiarou.}
 
 \subsection{Klasifikácia zdravých a pacientov}
 
-Logistická regresia rozlišuje pacientov od zdravých s AUC 0,76 na základe cvičenia \ef{} a s AUC 0,78 na základe cvičenia
-Rhythm (obr.~\ref{fig:klasifikator}). Po spojení oboch cvičení stúpne AUC na 0,81. Model z oboch cvičení správne
-rozpozná približne troch zo štyroch pacientov a troch zo štyroch zdravých. Permutačný test potvrdil, že výsledok
+Logistická regresia rozlišuje pacientov od zdravých s AUC 0,79 na základe cvičenia \ef{} a s AUC 0,88 na základe cvičenia
+Rhythm (obr.~\ref{fig:klasifikator}). Po spojení oboch cvičení stúpne AUC na 0,89. Model z oboch cvičení správne
+rozpozná približne troch zo štyroch pacientov a piatich zo šiestich zdravých. Permutačný test potvrdil, že výsledok
 nie je náhodný.
 
 Model, ktorý používa iba vek, dosiahne AUC 0,68. Úspešnosť klasifikátora teda nevyplýva
-iba z veku. Medzi ľuďmi nad 50 rokov dosahuje cvičenie \ef{} AUC 0,79, cvičenie Rhythm 0,76 a obe
-cvičenia spolu 0,81. Random forest dosiahol porovnateľné výsledky.
+iba z veku. Medzi ľuďmi nad 50 rokov dosahuje cvičenie \ef{} AUC 0,83, cvičenie Rhythm 0,87 a obe
+cvičenia spolu 0,89. Random forest dosiahol porovnateľné výsledky.
 
 \begin{figure}[H]
 \centering
@@ -357,13 +357,13 @@ nad 50 rokov. Úsečky ukazujú rozptyl medzi opakovaniami krížovej validácie
 \subsection{Ablačná analýza}
 
 Obrázok~\ref{fig:ablacia} ukazuje, akú úspešnosť dosiahne model, ktorý používa iba jeden faktor. Najsilnejším
-samostatným faktorom je kolísanie sily v cvičení \ef{} (AUC 0,79). Nasledujú tempo, sila stlačenia a rovnováha rúk
-z cvičenia Rhythm a amplitúda trasu z cvičenia \ef{} s AUC približne 0,70 až 0,75. Samotný vek dosahuje 0,68. Frekvencia trasu,
+samostatným faktorom je kolísanie sily v cvičení \ef{} (AUC 0,83). Nasledujú sila stlačenia, rovnováha rúk a tempo
+z cvičenia Rhythm a amplitúda trasu z cvičenia \ef{} s AUC približne 0,73 až 0,82. Samotný vek dosahuje 0,68. Frekvencia trasu,
 pravidelnosť rytmu a stálosť sily samy nenesú takmer žiadnu informáciu.
 
-Ak z modelu s vekom vynecháme ktorýkoľvek jeden faktor, AUC klesne najviac o 0,014, pretože ostatné faktory
-ho nahradia. Vynechanie veku zníži AUC o 0,035. V modeli iba z cvičenia Rhythm sú najdôležitejšie
-tempo a rovnováha rúk, v modeli cvičenia \ef{} sila prstov.
+Ak z modelu s vekom vynecháme ktorýkoľvek jeden faktor, AUC klesne najviac o 0,017, pretože ostatné faktory
+ho nahradia. Vynechanie veku zníži AUC o 0,028. V modeli iba z cvičenia Rhythm je najdôležitejšia
+rovnováha rúk, v modeli cvičenia \ef{} kolísanie sily.
 
 \begin{figure}[H]
 \centering
@@ -375,19 +375,19 @@ cvičenie Rhythm a sivá vek. Úsečky ukazujú rozptyl medzi opakovaniami krí�
 
 \subsection{Porovnanie cvičení \ef{} a Rhythm}
 
-Obe cvičenia rozlišujú pacientov podobne dobre, ale podľa iných prejavov. Cvičenie \ef{}
+Cvičenie Rhythm rozlišuje pacientov lepšie ako cvičenie \ef{} (AUC 0,88 oproti 0,79) a obe podľa iných prejavov. Cvičenie \ef{}
 zachytáva nestabilnú silu, tras a menšiu silu prstov,
 cvičenie Rhythm spomalenie, rozdiel v sile medzi rukami a menej súčasné stláčanie. Výsledky jedného cvičenia takmer nesúvisia
 s výsledkami druhého. Pacient s výrazným trasom v cvičení \ef{} nemusí mať v cvičení Rhythm pomalé tempo. Každé
 cvičenie teda zachytáva iný prejav ochorenia.
 
-Slabšiu ruku zachytí cvičenie Rhythm u viacerých pacientov ako cvičenie \ef{}: 31 oproti 21 pacientom, pričom 18
+Slabšiu ruku zachytí cvičenie Rhythm u viacerých pacientov ako cvičenie \ef{}: 25 oproti 15 pacientom, pričom 14
 z nich zachytia obe cvičenia. V cvičení \ef{} človek drží malú stálu silu, ktorú zvládne aj slabšia ruka. V cvičení
 Rhythm rýchlo a opakovane stláča, a vtedy sa slabšia ruka prejaví viac.
 
-Cvičenia sa navzájom dopĺňajú (tabuľka~\ref{tab:zhoda}). Aspoň jeden z klasifikátorov rozpozná 61 zo 74 pacientov,
-zatiaľ čo každý samostatne iba 49 až 50. Za túto citlivosť sa platí tým, že aspoň jedno cvičenie označí za pacienta aj
-54 zo 138 zdravých.
+Cvičenia sa navzájom dopĺňajú (tabuľka~\ref{tab:zhoda}). Aspoň jeden z klasifikátorov rozpozná 40 zo 46 pacientov,
+zatiaľ čo každý samostatne iba 31 až 35. Za túto citlivosť sa platí tým, že aspoň jedno cvičenie označí za pacienta aj
+47 zo 138 zdravých.
 
 \begin{table}[H]
 \centering\small
@@ -395,25 +395,26 @@ zatiaľ čo každý samostatne iba 49 až 50. Za túto citlivosť sa platí tým
 \label{tab:zhoda}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-označený za pacienta & pacienti (74) & zdraví (138) \\
+označený za pacienta & pacienti (46) & zdraví (138) \\
 \midrule
-oboma cvičeniami & 38 & 10 \\
-len cvičením \ef{} & 11 & 24 \\
-len cvičením Rhythm & 12 & 20 \\
-ani jedným cvičením & 13 & 84 \\
+oboma cvičeniami & 26 & 4 \\
+len cvičením \ef{} & 5 & 27 \\
+len cvičením Rhythm & 9 & 16 \\
+ani jedným cvičením & 6 & 91 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cvičenie Rhythm je opakovateľnejšie (obr.~\ref{fig:opakovatelnost}). Pri druhom meraní sa najlepšie zopakujú rovnováha rúk a tempo z cvičenia Rhythm (ICC 0,86 a 0,77). Kolísanie sily
-a tras z cvičenia \ef{} sa zopakujú dobre (ICC 0,71 až 0,76). Sila prstov a oneskorenie medzi rukami sa pri druhom
-meraní výrazne menia (ICC 0,06 a 0,17). Po Holmovej korekcii sa pri druhom meraní významne zmenil
-iba jeden parameter: rovnováha síl rúk v cvičení \ef{} sa zlepšila.
+Opakovateľnosť parametrov ukazuje obr.~\ref{fig:opakovatelnost}. Pri druhom meraní sa najlepšie zopakujú rovnováha rúk
+z cvičenia Rhythm a rytmickosť trasu z cvičenia \ef{} (ICC 0,88 a 0,86). Kolísanie sily, tras a tempo sa zopakujú dobre
+(ICC 0,72 až 0,74). Sila prstov a oneskorenie medzi rukami sa pri druhom meraní výrazne menia (ICC 0,07 a 0,14).
+Po Holmovej korekcii sa pri druhom meraní významne zmenili dva parametre cvičenia \ef{}: rovnováha síl rúk sa
+zlepšila a tras sa zmenšil.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{obr_opakovatelnost.pdf}
-\caption[Opakovateľnosť parametrov pri dvoch meraniach]{Opakovateľnosť parametrov u 37 pacientov zmeraných dvakrát. Hodnota ICC nad 0,75 znamená dobrú
+\caption[Opakovateľnosť parametrov pri dvoch meraniach]{Opakovateľnosť parametrov u 31 pacientov zmeraných dvakrát. Hodnota ICC nad 0,75 znamená dobrú
 opakovateľnosť, pod 0,5 slabú~\cite{koo2016}.}
 \label{fig:opakovatelnost}
 \end{figure}
@@ -425,16 +426,16 @@ opakovateľnosť, pod 0,5 slabú~\cite{koo2016}.}
 Hlavným výsledkom je, že pacienti sa od zdravých líšia aj pri rovnakom veku. V cvičení \ef{} majú menej stabilnú silu,
 silnejší tras a menšiu silu prstov, v cvičení Rhythm pomalšie tempo, väčší rozdiel v sile medzi rukami a
 väčšie oneskorenie medzi rukami. Každé cvičenie rozpozná čiastočne iných pacientov, preto spolu rozlišujú skupiny
-lepšie ako každé samostatne (AUC 0,81 oproti 0,76 a 0,78).
+lepšie ako každé samostatne (AUC 0,89 oproti 0,79 a 0,88).
 
 Pacienti sú v priemere o 10 rokov starší ako zdraví. Všetky potvrdené rozdiely však platia aj pri rovnakom veku
-a klasifikátor rozlišuje skupiny lepšie ako samotný vek (AUC 0,81 oproti 0,68).
+a klasifikátor rozlišuje skupiny lepšie ako samotný vek (AUC 0,89 oproti 0,68).
 
 
 
 Normy dekád 20 -- 29, 60 -- 69 a 70 -- 79 rokov vychádzajú z 33 až 44 zdravých. V dekádach 30 -- 59 rokov je len
 5 až 7 zdravých a v dekáde 80 -- 89 rokov iba jeden, preto sú ich normy len orientačné. Na sledovanie pacienta
-v čase sú najvhodnejšie parametre s vysokou opakovateľnosťou: rovnováha rúk a tempo z cvičenia Rhythm. Opakovateľnosť sme mohli overiť len u pacientov
+v čase sú najvhodnejšie parametre s vysokou opakovateľnosťou: rovnováha rúk z cvičenia Rhythm a rytmickosť trasu z cvičenia \ef{}. Opakovateľnosť sme mohli overiť len u pacientov
 a medzi ich dvoma meraniami mohla prebiehať liečba.
 
 % ===================================================================================================
@@ -442,7 +443,7 @@ a medzi ich dvoma meraniami mohla prebiehať liečba.
 \addcontentsline{toc}{section}{Záver}
 \markboth{Záver}{Záver}
 
-V práci sme analyzovali dáta z dvoch cvičení zariadenia RehaPiano od 138 zdravých ľudí a 74 pacientov. Stanovili sme a otestovali
+V práci sme analyzovali dáta z dvoch cvičení zariadenia RehaPiano od 138 zdravých ľudí a 46 pacientov. Stanovili sme a otestovali
 hypotézy o rozdieloch medzi skupinami, preskúmali vplyv veku, určili normálne rozsahy, navrhli klasifikátor
 a porovnali obe cvičenia.
 
@@ -450,10 +451,10 @@ Pacienti sa od zdravých líšia v oboch cvičeniach aj pri rovnakom veku. V cvi
 a menšiu silu prstov, v cvičení Rhythm pomalšie tempo, väčší rozdiel v sile medzi rukami a väčšie oneskorenie medzi
 rukami. Normálne hodnoty sme určili pre každú vekovú
 dekádu zo zdravých ľudí danej dekády. Rovnováha rúk a tras sa s vekom nemenia, rozdiel u pacientov teda nespôsobuje
-vek. Klasifikátor dosahuje AUC 0,76 pre cvičenie \ef{}, 0,78 pre cvičenie Rhythm a 0,81 pre ich spojenie, kým samotný
+vek. Klasifikátor dosahuje AUC 0,79 pre cvičenie \ef{}, 0,88 pre cvičenie Rhythm a 0,89 pre ich spojenie, kým samotný
 vek iba 0,68. Podľa ablačnej analýzy sú najdôležitejšími faktormi kolísanie sily,
-tempo a rovnováha rúk. Najlepšiu opakovateľnosť majú rovnováha rúk a tempo z cvičenia Rhythm,
-preto sú najvhodnejšie na sledovanie pacienta v čase.
+tempo a rovnováha rúk. Najlepšiu opakovateľnosť majú rovnováha rúk z cvičenia Rhythm
+a rytmickosť trasu z cvičenia \ef{}, preto sú najvhodnejšie na sledovanie pacienta v čase.
 
 Obe cvičenia sú užitočné, pretože sa navzájom dopĺňajú a spolu rozlišujú skupiny lepšie ako každé samostatne.
 Hlavným obmedzením je malý počet zdravých vo veku 30 -- 59 a 80 -- 89 rokov.
