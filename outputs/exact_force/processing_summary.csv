@@ -1,22 +1,22 @@
 level,item,value
-files,results_* files found,445
-files,matched to EXACT_FORCE metadata,445
+files,results_* files found,411
+files,matched to EXACT_FORCE metadata,411
 files,metadata rows without a file,0
-attempts,attempts,1279
-attempts,attempt x hand units,2558
-attempts,practice attempts left out (attempt 1),278
-attempts,attempt x hand flagged as outlier,16
-fingers,attempt x finger rows,12790
-fingers,valid,12790
+attempts,attempts,1143
+attempts,attempt x hand units,2286
+attempts,practice attempts left out (attempt 1),244
+attempts,attempt x hand flagged as outlier,13
+fingers,attempt x finger rows,11430
+fingers,valid,11430
 fingers,invalid,0
-fingers,valid but finger_inactive,848
-fingers,"used in averages (valid, not practice / outlier attempt)",9930
-measurements,measurement x hand units,890
+fingers,valid but finger_inactive,750
+fingers,"used in averages (valid, not practice / outlier attempt)",8925
+measurements,measurement x hand units,822
 measurements,measurement x hand flagged as outlier,0
 people,control: people,167
 people,control: measurements,334
 people,control: inactive_hand=none (person x step),334
-people,patient: people,74
-people,patient: measurements,111
-people,patient: inactive_hand=none (person x step),73
+people,patient: people,46
+people,patient: measurements,77
+people,patient: inactive_hand=none (person x step),45
 people,patient: inactive_hand=right (person x step),1
