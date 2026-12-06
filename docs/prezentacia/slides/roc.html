@@ -1,0 +1,28 @@
+<section id="roc" class="tone">
+<p class="eyebrow">AKO ČÍTAŤ VÝSLEDOK KLASIFIKÁTORA</p>
+<h2>ROC krivka a AUC</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="gap:12px; width:540px">
+<img class="figure" src="img/roc_histogram.png" alt="Histogram pravdepodobnosti pacienta podľa modelu: zdraví sú väčšinou vľavo, pacienti vpravo, čiarkovaná hranica 0,5" style="width:540px; height:375px">
+<p class="caption"><b>1.</b> Model dá každému pravdepodobnosť, že je pacient. Nad hranicou povie „pacient“.</p>
+</div>
+<div class="col fragment" style="gap:12px; width:400px">
+<img class="figure" src="img/roc_krivka.png" alt="ROC krivka: citlivosť proti podielu zdravých označených za pacientov pre všetky hranice; plocha pod krivkou je AUC" style="width:400px; height:386px">
+<p class="caption"><b>2.</b> Každá hranica = jeden bod. Všetky hranice = ROC krivka.</p>
+</div>
+<div class="col grow side fragment" style="gap:20px">
+<p><b>citlivosť</b> = koľko pacientov nájdeme</p>
+<p><b>špecificita</b> = koľko zdravých správne označíme</p>
+<p class="ink"><b>AUC</b> = plocha pod krivkou = pravdepodobnosť, že náhodný pacient dostane vyššie skóre ako náhodný zdravý</p>
+</div>
+</div>
+<div class="scale fragment">
+<div class="cell"><p class="v">0,5</p><p class="t">náhoda</p></div>
+<div class="cell"><p class="v">0,7</p><p class="t">slušné</p></div>
+<div class="cell"><p class="v">0,8</p><p class="t">dobré</p></div>
+<div class="cell" style="border-top-color:#2A78D6"><p class="v">0,9</p><p class="t">veľmi dobré · naše 0,89</p></div>
+<div class="cell"><p class="v">1</p><p class="t">dokonalé</p></div>
+</div>
+<div class="footer"><p>RehaPiano · FEI TUKE 2026</p><p class="pageno"></p></div>
+<aside>Predtým, ako ukážeme výsledky klasifikátora, vysvetlíme, ako ich čítať. Model dá každému človeku pravdepodobnosť, že je pacient – vľavo vidíte, že zdraví sú väčšinou vľavo a pacienti vpravo, ale čiastočne sa prekrývajú. Keď zvolíme hranicu, napríklad 0,5, dostaneme citlivosť – koľko pacientov sme našli – a špecificitu – koľko zdravých sme správne označili. [klik] ROC krivka ukazuje tieto dve hodnoty pre všetky možné hranice naraz. Čím je krivka bližšie k ľavému hornému rohu, tým lepší model; diagonála je náhoda. [klik] AUC je plocha pod krivkou. Dá sa chápať aj tak: je to pravdepodobnosť, že náhodný pacient dostane vyššie skóre ako náhodný zdravý. [klik] 0,5 znamená náhodu, 1 dokonalé rozlíšenie. Naše AUC 0,89 znamená, že v 89 zo 100 dvojíc pacient–zdravý model správne určí, kto je pacient.</aside>
+</section>

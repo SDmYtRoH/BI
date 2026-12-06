@@ -1,0 +1,43 @@
+{
+  "title": "RehaPiano – prezentácia",
+  "order": [
+    "cover",
+    "ciel",
+    "data",
+    "meranie",
+    "fourier",
+    "metodika",
+    "vysledky-ef",
+    "vysledky-rh",
+    "normy",
+    "roc",
+    "klasifikator",
+    "porovnanie",
+    "zaver",
+    "dakujeme"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Cieľ práce a dáta zo zariadenia RehaPiano.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Spracovanie signálu, Fourierova transformácia a testovanie hypotéz.",
+      "start": "meranie"
+    },
+    "s3": {
+      "description": "Výsledky oboch cvičení a normálne hodnoty podľa veku.",
+      "start": "vysledky-ef"
+    },
+    "s4": {
+      "description": "Klasifikátor, porovnanie cvičení a záver.",
+      "start": "roc"
+    }
+  },
+  "faces": {
+    "source-sans-3": {
+      "family": "Source Sans 3",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+    }
+  }
+}
