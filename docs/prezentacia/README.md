@@ -1,5 +1,9 @@
 # Prezentácia RehaPiano
 
+**Hlavná verzia je `RehaPiano_prezentacia.pptx`** – úpravy robíme priamo v PowerPointe (alebo Keynote).
+HTML snímky nižšie a `build_pptx.js` zostávajú len ako pôvodný zdroj; po úpravách v `.pptx` ich už nepoužívame,
+inak by sa prepísali.
+
 Prezentácia projektu (14 snímok, 16:9, ~7 minút). Každá snímka je jeden malý HTML súbor, spoločný vzhľad je v CSS,
 z nich sa poskladá jedna HTML stránka a PDF.
 
