@@ -1,6 +1,6 @@
 <section id="klasifikator">
-<p class="eyebrow">KLASIFIKÁTOR A ABLÁCIA</p>
-<h2>Obe cvičenia spolu: AUC 0,89, samotný vek 0,68</h2>
+<h2 class="title">Klasifikátor a ablácia</h2>
+<p class="ink">Obe cvičenia spolu: AUC 0,89</p>
 <div class="row grow" style="gap:56px">
 <div class="col in" style="--i:0; gap:16px; width:860px">
 <img class="figure" src="img/obr_klasifikator.png" alt="AUC logistickej regresie: Exact Force 0,79, Rhythm 0,88, obe cvičenia 0,89; len ľudia nad 50 rokov 0,83, 0,87 a 0,89; prerušovaná čiara je model iba z veku 0,68" style="width:860px; height:480px">
@@ -24,12 +24,8 @@
 <p class="c-patient" style="font-size:26px; font-weight:600">Rhythm: tempo</p>
 <div class="row center" style="gap:16px"><div class="bar" style="width:261px; background:#EB6834"></div><p class="bar-val">0,79</p></div>
 </div>
-<div class="col" style="gap:6px">
-<p style="font-size:26px; font-weight:600; color:#62666C">vek</p>
-<div class="row center" style="gap:16px"><div class="bar" style="width:162px; background:#9A9DA2"></div><p class="bar-val">0,68</p></div>
 </div>
 </div>
-</div>
-<div class="footer"><p>RehaPiano · FEI TUKE 2026</p><p class="pageno"></p></div>
+<div class="footer"><p></p><p class="pageno"></p></div>
 <aside>Teraz už vieme, čo znamená AUC. Na rozlíšenie zdravých a pacientov sme použili logistickú regresiu, lebo je jednoduchá a dá sa vysvetliť, a hodnotili sme ju krížovou validáciou – vždy na ľuďoch, ktorých model pri učení nevidel. Cvičenie Exact Force dosahuje AUC 0,79, cvičenie Rhythm 0,88 a obe spolu 0,89. Samotný vek dosiahne len 0,68, takže úspešnosť nevyplýva z veku. Aj medzi ľuďmi nad 50 rokov, kde sú skupiny rovnako staré, sú výsledky podobné. Random forest dosiahol porovnateľné výsledky. Vpravo je ablačná analýza: AUC modelu, ktorý používa iba jeden faktor. Najsilnejšie sú kolísanie sily z Exact Force a sila stlačenia, rovnováha rúk a tempo z Rhythm. Ak vynecháme jeden faktor, AUC klesne len málo, lebo ostatné ho nahradia.</aside>
 </section>

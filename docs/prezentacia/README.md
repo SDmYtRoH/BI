@@ -19,11 +19,11 @@ docs/prezentacia/
 | # | súbor `slides/…` | obsah |
 |---|---|---|
 | 1 | `cover.html` | titulná snímka, autori |
-| 2 | `ciel.html` | cieľ práce, 4 časti úlohy (tmavá snímka) |
-| 3 | `data.html` | 138 zdravých, 46 pacientov, dve cvičenia |
+| 2 | `ciel.html` | cieľ práce: normálne hodnoty a klasifikátor (tmavá snímka) |
+| 3 | `data.html` | popis dát: 138 zdravých, 46 pacientov, dve cvičenia |
 | 4 | `meranie.html` | čo meriame v signáli (obrázky `ef_signal`, `rytmus_stlacenia`) |
 | 5 | `fourier.html` | Fourierova transformácia (`fourier_rozklad`, `fourier_spektrum`) |
-| 6 | `metodika.html` | hypotézy a 4 kroky overenia |
+| 6 | `metodika.html` | sledované parametre oboch cvičení |
 | 7 | `vysledky-ef.html` | výsledky Exact Force (`obr_ef_parametre`) |
 | 8 | `vysledky-rh.html` | výsledky Rhythm (`obr_rytmus_parametre`) |
 | 9 | `normy.html` | normy podľa dekád (`obr_normy`) |
@@ -35,7 +35,7 @@ docs/prezentacia/
 
 ## Ako upraviť
 
-- **Text alebo číslo:** otvor `slides/<id>.html` a prepíš text medzi značkami, napr. `<h2>…</h2>` (nadpis),
+- **Text alebo číslo:** otvor `slides/<id>.html` a prepíš text medzi značkami, napr. `<h2 class="title">…</h2>` (nadpis snímky, zobrazí sa veľkými písmenami),
   `<p>…</p>` (odsek), `<b>…</b>` (tučné). Diakritika sa píše normálne.
 - **Poznámky rečníka:** text v `<aside>…</aside>` na konci snímky (v PDF nie sú).
 - **Nová snímka:** skopíruj podobnú snímku, premenuj súbor aj `id` v `<section id="…">` na to isté nové meno
