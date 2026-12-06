@@ -32,6 +32,10 @@ h2 { font-size: 60px; font-weight: 700; color: var(--ink); line-height: 1.1; }
 h3 { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1.2; }
 p { font-size: 32px; line-height: 1.35; }
 
+/* slide title: big, uppercase */
+.title { font-size: 64px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ink); line-height: 1.1; }
+.dark .title { color: #F4F2EC; }
+
 .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--ef); }
 .dark .eyebrow { color: #C9B3F0; }
 .small { font-size: 24px; color: var(--muted); }
