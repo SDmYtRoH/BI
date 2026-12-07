@@ -1,19 +1,15 @@
 <section id="roc" class="tone">
-<h2 class="title">ROC krivka a AUC</h2>
-<p class="ink">Ako čítať výsledok klasifikátora</p>
+<h2 class="title" style="transform:translate(0, -42px)">ROC krivka a AUC</h2>
+<p class="ink" style="transform:translate(0, -40px)">Ako čítať výsledok klasifikátora</p>
 <div class="row" style="gap:48px">
-<div class="col" style="gap:12px; width:540px">
-<img class="figure" src="img/roc_histogram.png" alt="Histogram pravdepodobnosti pacienta podľa modelu: zdraví sú väčšinou vľavo, pacienti vpravo, čiarkovaná hranica 0,5" style="width:540px; height:375px">
-<p class="caption"><b>1.</b> Model dá každému pravdepodobnosť, že je pacient. Nad hranicou povie „pacient“.</p>
-</div>
 <div class="col fragment" style="gap:12px; width:400px">
-<img class="figure" src="img/roc_krivka.png" alt="ROC krivka: citlivosť proti podielu zdravých označených za pacientov pre všetky hranice; plocha pod krivkou je AUC" style="width:400px; height:386px">
+<img class="figure" src="img/roc_krivka.png" alt="ROC krivka: citlivosť proti podielu zdravých označených za pacientov pre všetky hranice; plocha pod krivkou je AUC" style="width:627px;height:504px;transform:translate(-46px, -27px);box-sizing:border-box;flex:0 0 auto">
 <p class="caption"><b>2.</b> Každá hranica = jeden bod. Všetky hranice = ROC krivka.</p>
 </div>
 <div class="col grow side fragment" style="gap:20px">
-<p><b>citlivosť</b> = koľko pacientov nájdeme</p>
-<p><b>špecificita</b> = koľko zdravých správne označíme</p>
-<p class="ink"><b>AUC</b> = plocha pod krivkou = pravdepodobnosť, že náhodný pacient dostane vyššie skóre ako náhodný zdravý</p>
+<p style="transform:translate(168px, -7px)"><b>citlivosť</b> = koľko pacientov nájdeme</p>
+<p style="transform:translate(168px, -7px)"><b>špecificita</b> = koľko zdravých správne označíme</p>
+<p class="ink" style="transform:translate(168px, -7px)"><b>AUC</b> = plocha pod krivkou = pravdepodobnosť, že náhodný pacient dostane vyššie skóre ako náhodný zdravý</p>
 </div>
 </div>
 <div class="scale fragment">
