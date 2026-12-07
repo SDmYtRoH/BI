@@ -1,22 +1,25 @@
 <section id="fourier">
 <h2 class="title">Fourierova transformácia</h2>
-<p class="ink">Rozdelí signál sily podľa toho, ako rýchlo sa mení: pomalé kolísanie sily a rýchly tras</p>
 <div class="row" style="gap:40px; align-items:flex-start">
 <div class="col in" style="--i:0; gap:12px">
-<img class="figure" src="img/fourier_rozklad.png" alt="Signál sily prsta rozložený na pomalé zmeny 0 až 4 Hz a rýchle chvenie 4 až 15 Hz" style="width:540px; height:405px">
-<p class="caption">signál = pomalé zmeny + rýchle chvenie</p>
+<img class="figure" src="img/fourier_rozklad.png" alt="Signál sily prsta rozložený na pomalé zmeny 0 až 4 Hz a rýchle chvenie 4 až 15 Hz" style="width:698px;height:498px;box-sizing:border-box;flex:0 0 auto">
+<p class="caption" style="transform:translate(38px, -11px)">signál = pomalé zmeny + rýchle chvenie</p>
 </div>
 <div class="col in" style="--i:1; gap:12px">
-<img class="figure" src="img/fourier_spektrum.png" alt="Spektrum signálu: pásmo 0 až 4 Hz je kolísanie sily, pásmo 4 až 15 Hz je tras" style="width:540px; height:405px">
-<p class="caption">spektrum: koľko je v signáli každej frekvencie</p>
-</div>
-<div class="col grow side in" style="--i:2; gap:20px">
-<p>Frekvencia = koľkokrát za sekundu sa zmena zopakuje (Hz).</p>
-<p>V grafe sily sú pomalé a rýchle zmeny <b>zmiešané</b>.</p>
-<p>Transformácia ich <b>oddelí</b>:<br><span class="c-ef"><b>0–4 Hz</b></span> kolísanie sily,<br><span class="c-patient"><b>4–15 Hz</b></span> tras.</p>
-<p class="ink">Z jedného signálu tak dostaneme <b>dva parametre</b>.</p>
+<img class="figure" src="img/fourier_spektrum.png" alt="Spektrum signálu: pásmo 0 až 4 Hz je kolísanie sily, pásmo 4 až 15 Hz je tras" style="width:723px;height:516px;transform:translate(125px, -40px);box-sizing:border-box;flex:0 0 auto">
+<p class="caption" style="transform:translate(147px, -50px)">spektrum: koľko je v signáli každej frekvencie</p>
 </div>
 </div>
-<div class="footer"><p></p><p class="pageno"></p></div>
+<div class="row in" style="--i:2; gap:40px">
+<div class="col" style="gap:12px; width:820px">
+<p style="font-size:30px;transform:translate(0, -40px)">Transformácia ukáže, aká veľká je amplitúda signálu pri každej frekvencii.</p>
+<p class="ink" style="font-size:30px;transform:translate(0, -40px)">Z každého prsta tak dostaneme dva parametre: <b>amplitúdu kolísania</b> a <b>amplitúdu trasu</b>.</p>
+</div>
+<div class="col" style="gap:12px; width:804px">
+<p style="font-size:30px;transform:translate(0, -40px)"><span class="c-ef"><b>0–4 Hz – kolísanie sily:</b></span> pomalé dorovnávanie sily na cieľovú úroveň</p>
+<p style="font-size:30px;transform:translate(0, -20px)"><span class="c-patient"><b>4–15 Hz – tras:</b></span> rýchle nevedomé chvenie prstov</p>
+</div>
+</div>
+<div class="footer" style="bottom:104px"><p></p><p class="pageno"></p></div>
 <aside>Každý signál sa dá zložiť z vĺn s rôznou frekvenciou – frekvencia hovorí, koľkokrát za sekundu sa zmena zopakuje. Fourierova transformácia nám povie, koľko je v signáli pomalých a koľko rýchlych vĺn. Vľavo vidíte, že signál sily prsta je súčtom pomalých zmien a rýchleho chvenia. V grafe sily sa tieto dve zložky miešajú, ale transformácia ich oddelí: pomalé korekcie sily sú do 4 hertzov, tras od 4 do 15 hertzov. Z jedného signálu tak dostaneme dva parametre – kolísanie sily a tras. Technicky: okno 5 sekúnd, každý prst zvlášť, úsek od 3. do 15. sekundy.</aside>
 </section>

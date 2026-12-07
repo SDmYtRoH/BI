@@ -74,6 +74,11 @@ p { font-size: 32px; line-height: 1.35; }
 .card .k-rh { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--patient-text); }
 .card .k-h { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--healthy-text); }
 
+/* list of parameters (slide Sledované parametre): larger, easier to read */
+.params { padding: 36px 44px; }
+.params .ink { font-size: 40px; line-height: 1.25; }
+.params .k-ef, .params .k-rh { font-size: 28px; }
+
 .big { font-size: 120px; font-weight: 700; line-height: 1; color: var(--ink); }
 .num { font-size: 72px; font-weight: 700; line-height: 1; color: var(--ink); }
 .num.healthy { color: var(--healthy-text); }
